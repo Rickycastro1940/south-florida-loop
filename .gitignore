@@ -1,0 +1,7 @@
+.env
+.env.*
+!.env.example
+
+# Supabase local secrets and temp files
+supabase/.temp
+supabase/.branches
