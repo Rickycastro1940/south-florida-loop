@@ -42,3 +42,47 @@ body {
   background: #ff3e91;
   color: #0b0b11;
 }
+
+.sfl-pin {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #0b0b11;
+  border-radius: 999px;
+  background: #ff3e91;
+  box-shadow: 3px 3px 0 #ffce48;
+}
+
+.sfl-pin.is-selected {
+  width: 22px;
+  height: 22px;
+  background: #ffce48;
+  box-shadow: 0 0 0 4px #ff3e91;
+}
+
+.story-pan {
+  background-size: 160% 160%;
+  animation: story-pan 14s ease-in-out infinite alternate;
+}
+
+@keyframes story-pan {
+  from {
+    background-position: 0% 40%;
+  }
+  to {
+    background-position: 100% 60%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-pan {
+    animation: none;
+  }
+}
+
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  background: #111626;
+  font-family: var(--font-dm), sans-serif;
+}

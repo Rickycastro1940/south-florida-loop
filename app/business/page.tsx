@@ -25,7 +25,7 @@ export default function BusinessPage() {
       <section className="mt-8 border-2 border-ink bg-yellow p-5 text-ink">
         <h2 className="font-display text-3xl font-bold uppercase">Applications are not open</h2>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed">
-          There is no account, payment, or listing form on this site yet. When the directory opens, businesses will be able to publish a profile and an optional local deal from here.
+          Owner submissions are the milestone after the Discover, map, and profile journey. This page does not accept claims, uploads, or promotions yet.
         </p>
       </section>
     </main>
