@@ -5,25 +5,19 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { sections } from "@/lib/content";
 
-function LoopMark() {
+const icons = [
+  "M12 5v14M5 12h14",
+  "M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z",
+  "M4 7h16M4 12h16M4 17h10",
+  "M5 8h14v10H5zM8 8V6h8v2",
+  "M4 18V8l8-4 8 4v10",
+];
+
+function Mark() {
   return (
-    <svg aria-hidden="true" viewBox="0 0 36 36" className="size-9">
-      <circle cx="18" cy="18" r="16" fill="#1b463f" />
-      <path
-        d="M10 20c2.5-7 13.5-7 16 0"
-        fill="none"
-        stroke="#f3eee4"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-      <path
-        d="M11 16c2.2 6.2 11.8 6.2 14 0"
-        fill="none"
-        stroke="#e15a42"
-        strokeWidth="2.2"
-        strokeLinecap="round"
-      />
-    </svg>
+    <span className="grid size-11 -rotate-6 place-items-center border-2 border-paper bg-ink shadow-[4px_4px_0_#ff3e91]">
+      <span className="font-display text-2xl font-bold leading-none text-pink">SL</span>
+    </span>
   );
 }
 
@@ -32,48 +26,24 @@ export function SiteNav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="border-b border-line bg-foam/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4">
+    <>
+      <header className="sticky top-0 z-20 flex items-center justify-between border-b border-line bg-sidebar px-4 py-3 md:hidden">
         <Link href="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <LoopMark />
-          <span>
-            <span className="block font-serif text-lg leading-none tracking-tight">
-              South Florida Loop
-            </span>
-            <span className="mt-1 block text-xs tracking-wide text-palm">
-              Miami · Broward
-            </span>
-          </span>
+          <Mark />
+          <span className="font-display text-xl font-bold tracking-wide uppercase">South Florida Loop</span>
         </Link>
-        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
-          {sections.map((section) => {
-            const active = pathname === section.href;
-            return (
-              <Link
-                key={section.href}
-                href={section.href}
-                aria-current={active ? "page" : undefined}
-                className={`rounded-full px-3 py-2 text-sm ${
-                  active ? "bg-palm text-foam" : "text-ink hover:bg-sand"
-                }`}
-              >
-                {section.label}
-              </Link>
-            );
-          })}
-        </nav>
         <button
           type="button"
-          className="rounded-full border border-line px-3 py-2 text-sm md:hidden"
+          className="border border-pink/60 bg-pink/15 px-3 py-2 text-xs font-extrabold tracking-wide text-pink uppercase"
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((value) => !value)}
         >
           {open ? "Close" : "Menu"}
         </button>
-      </div>
+      </header>
       {open ? (
-        <nav id="mobile-nav" className="border-t border-line px-5 py-3 md:hidden" aria-label="Primary">
+        <nav id="mobile-nav" className="border-b border-line bg-sidebar px-3 py-3 md:hidden" aria-label="Primary">
           <ul className="grid gap-1">
             {sections.map((section) => {
               const active = pathname === section.href;
@@ -82,7 +52,9 @@ export function SiteNav() {
                   <Link
                     href={section.href}
                     aria-current={active ? "page" : undefined}
-                    className={`block rounded-2xl px-3 py-3 ${active ? "bg-palm text-foam" : "hover:bg-sand"}`}
+                    className={`block px-3 py-3 text-sm font-extrabold tracking-wide uppercase ${
+                      active ? "bg-pink text-ink" : "text-muted"
+                    }`}
                     onClick={() => setOpen(false)}
                   >
                     {section.label}
@@ -93,6 +65,30 @@ export function SiteNav() {
           </ul>
         </nav>
       ) : null}
-    </header>
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-[88px] flex-col items-center border-r border-pink bg-sidebar py-4 md:flex">
+        <Link href="/" aria-label="South Florida Loop home" className="mb-6">
+          <Mark />
+        </Link>
+        <nav aria-label="Primary" className="flex flex-1 flex-col gap-2">
+          {sections.map((section, index) => {
+            const active = pathname === section.href;
+            return (
+              <Link
+                key={section.href}
+                href={section.href}
+                aria-current={active ? "page" : undefined}
+                title={section.label}
+                className={`grid size-12 place-items-center ${active ? "bg-pink text-ink" : "text-muted hover:text-paper"}`}
+              >
+                <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d={icons[index]} />
+                </svg>
+                <span className="sr-only">{section.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+      </aside>
+    </>
   );
 }

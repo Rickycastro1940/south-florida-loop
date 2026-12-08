@@ -1,26 +1,23 @@
 import Link from "next/link";
-import { sections, tagline } from "@/lib/content";
+import { sections } from "@/lib/content";
 
 export function SiteFooter() {
   return (
-    <footer className="mt-auto border-t border-line bg-palm text-foam">
-      <div className="mx-auto grid max-w-6xl gap-8 px-5 py-10 md:grid-cols-[1.4fr_1fr]">
-        <div>
-          <p className="font-serif text-2xl">South Florida Loop</p>
-          <p className="mt-2 max-w-md text-sm text-foam/80">{tagline}</p>
-        </div>
-        <nav aria-label="Footer">
-          <ul className="grid grid-cols-2 gap-2 text-sm">
-            {sections.map((section) => (
-              <li key={section.href}>
-                <Link href={section.href} className="hover:text-coral">
-                  {section.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </div>
+    <footer className="mt-auto border-t border-line px-5 py-8 text-center">
+      <p className="font-display text-sm font-bold tracking-[0.14em] text-pink uppercase">
+        South Florida Loop · Miami · Broward · Sample listings are not live offers
+      </p>
+      <nav aria-label="Footer" className="mt-4">
+        <ul className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-extrabold tracking-wide uppercase">
+          {sections.map((section) => (
+            <li key={section.href}>
+              <Link href={section.href} className="text-muted hover:text-pink">
+                {section.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </footer>
   );
 }

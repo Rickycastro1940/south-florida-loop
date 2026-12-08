@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PageIntro } from "@/components/page-intro";
 import { sampleDeals } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -9,31 +10,32 @@ export const metadata: Metadata = {
 
 export default function DealsPage() {
   return (
-    <main className="mx-auto max-w-6xl px-5 py-14">
-      <p className="text-sm font-medium tracking-[0.18em] text-sea uppercase">Local Deals</p>
-      <h1 className="mt-3 max-w-2xl font-serif text-5xl leading-none">Offers from the block, not a national feed.</h1>
-      <p className="mt-5 max-w-2xl rounded-3xl bg-gold/15 px-5 py-4 text-ink">
+    <main className="mx-auto w-full max-w-6xl px-4 py-8 md:px-8">
+      <PageIntro kicker="04 / Local deals" title="Offers from the block.">
         These cards are samples. They are not live promotions, and nothing on this page can be redeemed.
+      </PageIntro>
+      <p className="mt-6 inline-block border-2 border-ink bg-yellow px-3 py-2 text-xs font-black tracking-wide text-ink uppercase">
+        ● Sample listings · not confirmed offers
       </p>
-      <ul className="mt-8 grid gap-4 md:grid-cols-3">
+      <ul className="mt-6 grid gap-4 md:grid-cols-3">
         {sampleDeals.map((deal) => (
-          <li key={deal.offer} className="flex flex-col rounded-[1.75rem] border border-line bg-foam p-5">
-            <span className="w-fit rounded-full bg-coral/15 px-3 py-1 text-xs font-medium text-coral">
-              Sample
-            </span>
-            <h2 className="mt-4 font-serif text-2xl">{deal.offer}</h2>
-            <p className="mt-1 text-sm text-sea">{deal.area}</p>
-            <p className="mt-3 text-sm leading-relaxed text-ink/75">{deal.detail}</p>
-            <p className="mt-6 text-xs tracking-wide text-ink/50 uppercase">{deal.place}</p>
+          <li key={deal.offer} className="flex flex-col border-2 border-line bg-card">
+            <div className="h-24 bg-[linear-gradient(160deg,#ff3e91,#5b4dff)]" />
+            <div className="flex flex-1 flex-col p-4">
+              <p className="w-fit bg-pink px-2 py-1 text-[10px] font-extrabold tracking-wide text-ink uppercase">
+                Sample · {deal.area}
+              </p>
+              <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-none">{deal.offer}</h2>
+              <p className="mt-3 text-sm leading-relaxed text-muted">{deal.detail}</p>
+            </div>
           </li>
         ))}
       </ul>
-      <p className="mt-10 text-sm">
+      <p className="mt-8 text-sm text-muted">
         Own a place that should be here?{" "}
-        <Link href="/business" className="text-sea underline">
-          Read the Business Hub
+        <Link href="/business" className="font-extrabold text-pink uppercase">
+          Business Hub
         </Link>
-        .
       </p>
     </main>
   );

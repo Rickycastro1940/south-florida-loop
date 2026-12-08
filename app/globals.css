@@ -1,36 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --sand: #f3eee4;
-  --foam: #fffaf3;
-  --ink: #17211d;
-  --palm: #1b463f;
-  --sea: #0e6a70;
-  --coral: #e15a42;
-  --gold: #c6842f;
-  --line: #e3d5c0;
+  --night: #0c101b;
+  --ink: #0b0b11;
+  --paper: #f7f3fb;
+  --cream: #f6f1e4;
+  --pink: #ff3e91;
+  --yellow: #ffce48;
+  --sidebar: #111626;
+  --card: #1a2033;
+  --line: #343a50;
+  --muted: #a8a8bb;
+  --teal: #39c59b;
 }
 
 @theme inline {
-  --color-sand: var(--sand);
-  --color-foam: var(--foam);
+  --color-night: var(--night);
   --color-ink: var(--ink);
-  --color-palm: var(--palm);
-  --color-sea: var(--sea);
-  --color-coral: var(--coral);
-  --color-gold: var(--gold);
+  --color-paper: var(--paper);
+  --color-cream: var(--cream);
+  --color-pink: var(--pink);
+  --color-yellow: var(--yellow);
+  --color-sidebar: var(--sidebar);
+  --color-card: var(--card);
   --color-line: var(--line);
-  --font-sans: var(--font-outfit);
-  --font-serif: var(--font-fraunces);
+  --color-muted: var(--muted);
+  --color-teal: var(--teal);
+  --font-sans: var(--font-dm);
+  --font-display: var(--font-barlow);
 }
 
 body {
-  background: var(--sand);
-  color: var(--ink);
-  font-family: var(--font-outfit), sans-serif;
+  background-color: var(--night);
+  background-image: radial-gradient(rgba(247, 243, 251, 0.06) 1px, transparent 1px);
+  background-size: 16px 16px;
+  color: var(--paper);
+  font-family: var(--font-dm), sans-serif;
 }
 
 ::selection {
-  background: #f3c7bc;
-  color: var(--ink);
+  background: #ff3e91;
+  color: #0b0b11;
 }
