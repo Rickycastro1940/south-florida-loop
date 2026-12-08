@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+:root {
+  --sand: #f3eee4;
+  --foam: #fffaf3;
+  --ink: #17211d;
+  --palm: #1b463f;
+  --sea: #0e6a70;
+  --coral: #e15a42;
+  --gold: #c6842f;
+  --line: #e3d5c0;
+}
+
+@theme inline {
+  --color-sand: var(--sand);
+  --color-foam: var(--foam);
+  --color-ink: var(--ink);
+  --color-palm: var(--palm);
+  --color-sea: var(--sea);
+  --color-coral: var(--coral);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --font-sans: var(--font-outfit);
+  --font-serif: var(--font-fraunces);
+}
+
+body {
+  background: var(--sand);
+  color: var(--ink);
+  font-family: var(--font-outfit), sans-serif;
+}
+
+::selection {
+  background: #f3c7bc;
+  color: var(--ink);
+}
